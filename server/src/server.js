@@ -15,7 +15,22 @@ const workoutRoutes = require('./routes/workout');
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(cors());
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
+app.use(cors({
+    origin(origin, callback) {
+        const isLocalDevelopmentOrigin = process.env.NODE_ENV !== 'production' &&
+            /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || '');
+        if (!origin || allowedOrigins.includes(origin) || isLocalDevelopmentOrigin) {
+            callback(null, true);
+            return;
+        }
+        callback(new Error('Origin not allowed by CORS'));
+    }
+}));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
