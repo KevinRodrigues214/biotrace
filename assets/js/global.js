@@ -52,9 +52,32 @@ fetch('/assets/partials/header.html')
             isOpen
           );
 
+          if (isOpen && topbar) {
+            topbar.classList.remove('header-hidden');
+          }
+
         }
       );
 
+    }
+
+    if (topbar) {
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        const menuIsOpen = navList?.classList.contains('is-open');
+
+        if (currentScrollY <= 80 || menuIsOpen) {
+          topbar.classList.remove('header-hidden');
+        } else if (currentScrollY > lastScrollY) {
+          topbar.classList.add('header-hidden');
+        } else if (currentScrollY < lastScrollY) {
+          topbar.classList.remove('header-hidden');
+        }
+
+        lastScrollY = currentScrollY;
+      }, { passive: true });
     }
 
 
