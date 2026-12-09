@@ -35,18 +35,31 @@ function inicializarHeader() {
     const navList = document.querySelector('.nav-list');
     const userNameElement = document.getElementById('userName');
     const userAvatarElement = document.getElementById('userAvatar');
+    const userAvatarLink = document.getElementById('userAvatarLink');
+    const guestAvatar = document.getElementById('guestAvatar');
+    const userGreeting = document.getElementById('userGreeting');
 
-    if (!userNameElement || !userAvatarElement || !topbar) {
+    if (!userNameElement || !userAvatarElement || !userAvatarLink || !topbar) {
         return;
     }
 
     userNameElement.textContent = loggedUser;
+    userNameElement.href = '/pages/profile/';
+    userAvatarLink.href = '/pages/profile/';
+    userAvatarLink.setAttribute('aria-label', `Open profile for ${loggedUser}`);
+    if (userGreeting) {
+        userGreeting.textContent = 'Welcome,';
+    }
 
     const initials = getInitialsFromName(loggedUser);
     const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=1a1f26&color=fff&bold=true&length=2`;
 
     userAvatarElement.src = avatarUrl;
     userAvatarElement.alt = `Avatar de ${loggedUser}`;
+    userAvatarElement.hidden = false;
+    if (guestAvatar) {
+        guestAvatar.hidden = true;
+    }
 
     topbar.classList.add('header-animate-in');
     if (navList) {

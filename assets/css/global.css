@@ -260,14 +260,32 @@ ul {
 ========================================= */
 
 .profile-avatar {
-cursor: pointer;
+  cursor: pointer;
   width: 36px;
-
   height: 36px;
-
   border-radius: 50%;
-  
   object-fit: cover;
+  background: rgba(85, 223, 233, 0.12);
+  border: 1px solid rgba(85, 223, 233, 0.4);
+}
+
+.profile-avatar-link {
+  display: inline-flex;
+  flex: 0 0 36px;
+  text-decoration: none;
+}
+
+.guest-avatar {
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.guest-avatar[hidden] {
+  display: none;
+}
 
 }
 
@@ -304,11 +322,14 @@ cursor: pointer;
 
 
 .profile-name {
-
   font-size: 14px;
-
   font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
 
+.profile-name:hover {
+  color: var(--color-accent);
 }
 
 
