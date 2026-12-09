@@ -8,6 +8,114 @@ let selectedDate = null;
 let workoutBackendReady = Promise.resolve();
 let workoutTemplatesSaveQueue = Promise.resolve();
 
+const workoutActionSelector = [
+    '.calendar-day',
+    '#addExerciseButton',
+    '#completeWorkoutButton',
+    '.exercise-card',
+    '.exercise-item input',
+    '.exercise-item button',
+    '.exercise-form-page button',
+    '.exercise-form-page input',
+    '.exercise-form-page select',
+    '.exercise-form-page textarea'
+].join(', ');
+
+function hasWorkoutSession() {
+    return Boolean(sessionStorage.getItem('auth_token'));
+}
+
+function openWorkoutLoginGate() {
+    const gate = document.querySelector('#workoutLoginGate');
+    if (!gate) {
+        console.error('Workout login prompt is missing from the page.');
+        return;
+    }
+
+    gate.hidden = false;
+    document.body.classList.add('workout-login-gate-open');
+    gate.querySelector('.workout-login-gate-link')?.focus();
+}
+
+function closeWorkoutLoginGate() {
+    const gate = document.querySelector('#workoutLoginGate');
+    if (!gate) {
+        return;
+    }
+
+    gate.hidden = true;
+    document.body.classList.remove('workout-login-gate-open');
+}
+
+document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) {
+        return;
+    }
+
+    if (target.closest('[data-dismiss-workout-gate]')) {
+        closeWorkoutLoginGate();
+        return;
+    }
+
+    if (hasWorkoutSession()) {
+        return;
+    }
+
+    if (!target.closest(workoutActionSelector)) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openWorkoutLoginGate();
+}, true);
+
+document.addEventListener('focusin', (event) => {
+    if (hasWorkoutSession()) {
+        return;
+    }
+
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('.exercise-form-page input, .exercise-form-page select, .exercise-form-page textarea')) {
+        target.blur();
+        openWorkoutLoginGate();
+    }
+}, true);
+
+document.addEventListener('change', (event) => {
+    if (hasWorkoutSession()) {
+        return;
+    }
+
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('.exercise-item input, .exercise-form-page input, .exercise-form-page select, .exercise-form-page textarea')) {
+        event.preventDefault();
+        openWorkoutLoginGate();
+    }
+}, true);
+
+document.addEventListener('submit', (event) => {
+    if (hasWorkoutSession()) {
+        return;
+    }
+
+    const form = event.target instanceof HTMLFormElement ? event.target : null;
+    if (!form?.matches('.exercise-form-page form')) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openWorkoutLoginGate();
+}, true);
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeWorkoutLoginGate();
+    }
+});
+
 function renderEmptyCard(card) {
     card.classList.remove('filled');
     delete card.dataset.exerciseData;
@@ -934,12 +1042,22 @@ function saveCardToPreviousDay(card) {
 // =========================================================
 
 document.addEventListener('DOMContentLoaded', async () => {
-    hydrateWorkoutSessionState();
-    workoutBackendReady = initializeWorkoutBackend();
-    try {
-        await workoutBackendReady;
-    } catch (error) {
-        reportWorkoutApiError(error);
+    if (hasWorkoutSession()) {
+        hydrateWorkoutSessionState();
+        workoutBackendReady = initializeWorkoutBackend();
+        try {
+            await workoutBackendReady;
+        } catch (error) {
+            reportWorkoutApiError(error);
+        }
+    } else {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        selectedDate = toDateKey(today);
+        const previewNote = document.querySelector('#workoutReadonlyNote');
+        if (previewNote) {
+            previewNote.hidden = false;
+        }
     }
 
     const calendar = document.querySelector('#workoutCalendar');

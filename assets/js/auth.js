@@ -24,6 +24,8 @@ function inicializarHeader() {
         currentPath.startsWith('/pages/hologram/') ||
         currentPath === '/pages/nutrition' ||
         currentPath.startsWith('/pages/nutrition/') ||
+        currentPath === '/pages/workout' ||
+        currentPath.startsWith('/pages/workout/') ||
         currentPath.startsWith(loginPath);
 
     if (!loggedUser) {

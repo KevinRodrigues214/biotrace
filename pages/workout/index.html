@@ -231,6 +231,9 @@
                         <h1>
                             Chest &amp; Triceps
                         </h1>
+                        <p class="workout-readonly-note" id="workoutReadonlyNote" hidden>
+                            Public preview: sign in to create, edit, or track workouts.
+                        </p>
 
                     </div>
 
@@ -598,6 +601,16 @@
 
 </section>
 
+<div class="workout-login-gate" id="workoutLoginGate" hidden>
+    <div class="workout-login-gate-backdrop" data-dismiss-workout-gate></div>
+    <section class="workout-login-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="workoutLoginGateTitle" aria-describedby="workoutLoginGateDescription">
+        <button class="workout-login-gate-close" type="button" data-dismiss-workout-gate aria-label="Close sign-in prompt">×</button>
+        <span class="workout-login-gate-eyebrow">ACCOUNT REQUIRED</span>
+        <h2 id="workoutLoginGateTitle">Sign in to use Workout</h2>
+        <p id="workoutLoginGateDescription">Creating workouts, tracking exercises, and saving your progress are available after you sign in or create an account.</p>
+        <a class="workout-login-gate-link" href="/pages/loginAndRegistration/">Sign in / Register</a>
+    </section>
+</div>
 
     
 
