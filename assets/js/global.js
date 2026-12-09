@@ -169,6 +169,9 @@ document.addEventListener(
   'click',
   (event) => {
 
+    if (event.defaultPrevented) {
+      return;
+    }
 
     // =========================================
     // PEGAR LINK CLICADO

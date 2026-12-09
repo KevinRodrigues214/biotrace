@@ -159,6 +159,25 @@ function updateMuscleMetrics(muscleName = selectedMuscle?.name || null) {
     return;
   }
 
+  if (hologramWorkoutDataStatus === 'demo') {
+    recoveryBar.style.width = '0%';
+    recoveryValue.textContent = '--';
+    fatigueBar.style.width = '0%';
+    fatigueValue.textContent = '--';
+    if (selectedMuscleLabel) {
+      selectedMuscleLabel.textContent = muscleName
+        ? muscleName.replace('muscle_', '').replace('_', ' ').toUpperCase()
+        : 'Select a muscle';
+    }
+    if (recoveryTimeValue) {
+      recoveryTimeValue.textContent = 'Demo preview';
+    }
+    if (energyStatus) {
+      energyStatus.textContent = 'DEMO';
+    }
+    return;
+  }
+
   const latestWorkout = muscleName
     ? getLatestMuscleWorkouts()[muscleName]
     : null;
@@ -259,7 +278,11 @@ function updateGoalMetrics() {
     fatValue.textContent = '-- g';
     if (title) title.textContent = 'Daily Target';
     if (status) status.textContent = 'SETUP';
-    if (message) message.textContent = 'Complete your Profile and choose a goal in Nutrition.';
+    if (message && hologramWorkoutDataStatus === 'demo') {
+      message.textContent = 'Personal nutrition and workout data are not included in this public preview.';
+    } else if (message && hologramWorkoutDataStatus !== 'error') {
+      message.textContent = 'Complete your Profile and choose a goal in Nutrition.';
+    }
     return;
   }
 
@@ -310,8 +333,8 @@ function renderGoalChart() {
   const days = getGoalChartData();
 
   if (!targets) {
-    chart.innerHTML = '<text x="360" y="150" text-anchor="middle" class="chart-axis-label">Complete your Profile and choose a goal first.</text>';
-    summary.textContent = 'The chart needs your body data and a selected goal.';
+    chart.innerHTML = '<text x="360" y="150" text-anchor="middle" class="chart-axis-label">Set up a profile and daily goal to see your data.</text>';
+    summary.textContent = 'This chart compares your logged calories over the last 7 days with your personal daily target.';
     return;
   }
 
@@ -376,7 +399,51 @@ function setupGoalChart() {
   });
 }
 
+function setupNutritionInfo() {
+  const link = document.getElementById('nutritionGoalLink');
+  const modal = document.getElementById('nutritionInfoModal');
+
+  if (!link || !modal) {
+    return;
+  }
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.classList.remove('goal-chart-open');
+  };
+
+  link.addEventListener('click', (event) => {
+    if (sessionStorage.getItem('auth_token')) {
+      return;
+    }
+
+    event.preventDefault();
+    modal.hidden = false;
+    document.body.classList.add('goal-chart-open');
+  });
+
+  modal.querySelectorAll('[data-close-nutrition-info]').forEach((element) => {
+    element.addEventListener('click', close);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) {
+      close();
+    }
+  });
+}
+
 async function loadHologramNutritionData() {
+  if (!sessionStorage.getItem('auth_token')) {
+    hologramWorkoutDataStatus = 'demo';
+    const message = document.getElementById('goalMetricMessage');
+    if (message) {
+      message.textContent = 'Personal nutrition and workout data are not included in this public preview.';
+    }
+    updateMuscleMetrics();
+    return;
+  }
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const from = new Date(today);
@@ -410,8 +477,12 @@ async function loadHologramNutritionData() {
     console.error('Hologram nutrition data error:', error);
     const message = document.getElementById('goalMetricMessage');
     if (message) {
+      const isApiUrlUnconfigured =
+        error.message === 'The BioTrace API URL has not been configured for this deployment.';
       message.textContent = error.status === 404
         ? 'Complete your Profile and choose a goal in Nutrition.'
+        : isApiUrlUnconfigured
+          ? 'Personal nutrition data will appear when the BioTrace account services are connected.'
         : error.message || 'Unable to load nutrition data.';
     }
   }
@@ -431,6 +502,7 @@ async function loadHologramNutritionData() {
 }
 
 setupGoalChart();
+setupNutritionInfo();
 updateGoalMetrics();
 loadHologramNutritionData();
 setInterval(() => {

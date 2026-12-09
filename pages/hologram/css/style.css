@@ -151,6 +151,10 @@ body.goal-chart-open {
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), inset 0 0 35px rgba(100, 200, 255, 0.05);
 }
 
+.demo-info-dialog {
+  width: min(460px, 100%);
+}
+
 .goal-chart-dialog-header {
   display: flex;
   align-items: flex-start;

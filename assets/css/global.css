@@ -282,6 +282,12 @@ cursor: pointer;
 
 }
 
+.profile[hidden] {
+
+  display: none;
+
+}
+
 
 .profile-info {
 

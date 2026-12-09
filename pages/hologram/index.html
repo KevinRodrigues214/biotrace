@@ -34,7 +34,7 @@
         </div>
         <p class="goal-link-copy" id="goalMetricMessage">Choose a goal to see your daily target.</p>
         <div class="goal-link-actions">
-          <a class="goal-link-button" href="../../pages/nutrition/#goal-panel">
+          <a class="goal-link-button" id="nutritionGoalLink" href="../../pages/nutrition/#goal-panel">
             <span>Choose goal</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -62,7 +62,7 @@
 
           <span>Energy Level</span>
 
-          <span class="panel-status">— — —</span>
+          <span class="panel-status">DEMO</span>
 
         </div>
 
@@ -71,7 +71,7 @@
           <div class="metric-bar-row">
             <div class="metric-bar-heading">
               <span>Recovery</span>
-              <strong id="recoveryValue">100%</strong>
+              <strong id="recoveryValue">--</strong>
             </div>
             <div class="metric-bar-track">
               <span id="recoveryBar" class="metric-bar-fill recovery-fill"></span>
@@ -81,7 +81,7 @@
           <div class="metric-bar-row">
             <div class="metric-bar-heading">
               <span>Fatigue</span>
-              <strong id="fatigueValue">0%</strong>
+              <strong id="fatigueValue">--</strong>
             </div>
             <div class="metric-bar-track">
               <span id="fatigueBar" class="metric-bar-fill fatigue-fill"></span>
@@ -94,7 +94,7 @@
 
           <span id="selectedMuscleLabel">Select a muscle</span>
 
-          <strong id="recoveryTimeValue">Ready</strong>
+          <strong id="recoveryTimeValue">Demo preview</strong>
 
         </div>
 
@@ -122,6 +122,20 @@
         <span><i class="goal-legend-line target"></i>Daily target</span>
         <span><i class="goal-legend-line consumed"></i>Consumed</span>
       </div>
+    </section>
+  </div>
+
+  <div class="goal-chart-modal" id="nutritionInfoModal" hidden>
+    <div class="goal-chart-backdrop" data-close-nutrition-info></div>
+    <section class="goal-chart-dialog demo-info-dialog" role="dialog" aria-modal="true" aria-labelledby="nutritionInfoTitle">
+      <div class="goal-chart-dialog-header">
+        <div>
+          <span class="panel-status">NUTRITION GOALS</span>
+          <h2 id="nutritionInfoTitle">Choose your daily goal</h2>
+        </div>
+        <button class="goal-chart-close" type="button" data-close-nutrition-info aria-label="Close information">×</button>
+      </div>
+      <p class="goal-chart-summary">This link opens Nutrition, where you can set daily calorie and macro targets. Those targets appear here to help explain your progress. In this public preview, personal nutrition data is not connected yet.</p>
     </section>
   </div>
 
