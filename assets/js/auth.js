@@ -25,10 +25,6 @@ function inicializarHeader() {
         currentPath.startsWith(loginPath);
 
     if (!loggedUser) {
-        const profileElement = document.querySelector('.profile');
-        if (profileElement) {
-            profileElement.hidden = true;
-        }
         if (!isPublicPage) {
             window.location.replace('/pages/loginAndRegistration/');
         }
