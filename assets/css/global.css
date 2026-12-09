@@ -98,15 +98,6 @@ ul {
 
   padding: 24px 48px;
 
-  transition: transform 0.28s ease, opacity 0.28s ease;
-
-}
-
-.topbar.header-scrolled {
-
-  transform: translateY(-14px);
-  opacity: 0.96;
-
 }
 
 
@@ -132,6 +123,16 @@ ul {
   display: flex;
 
   gap: 40px;
+
+  transition: transform 0.24s ease, opacity 0.24s ease;
+
+}
+
+.topbar.nav-hidden-on-scroll .nav-list {
+
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
 
 }
 
