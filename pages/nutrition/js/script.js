@@ -1,3 +1,109 @@
+const nutritionActionSelector = [
+  '.goal-choice',
+  '.nutrition-calendar-nav-left',
+  '.nutrition-calendar-nav-right',
+  '.calendar-day',
+  '.meal-card',
+  '.add-meal-button',
+  '.meal-form-page button',
+  '.meal-form-page input',
+  '.meal-form-page select',
+  '.meal-form-page textarea',
+  '.goals-form button',
+  '.goals-form input',
+  '.goals-form select',
+  '.goals-form textarea'
+].join(', ');
+
+function hasNutritionSession() {
+  return Boolean(sessionStorage.getItem('auth_token'));
+}
+
+function openNutritionLoginGate() {
+  const gate = document.getElementById('nutritionLoginGate');
+  if (!gate) {
+    console.error('Nutrition login prompt is missing from the page.');
+    return;
+  }
+
+  gate.hidden = false;
+  document.body.classList.add('nutrition-login-gate-open');
+  gate.querySelector('.nutrition-login-gate-link')?.focus();
+}
+
+function closeNutritionLoginGate() {
+  const gate = document.getElementById('nutritionLoginGate');
+  if (!gate) {
+    return;
+  }
+
+  gate.hidden = true;
+  document.body.classList.remove('nutrition-login-gate-open');
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) {
+    return;
+  }
+
+  if (target.closest('[data-dismiss-nutrition-gate]')) {
+    closeNutritionLoginGate();
+    return;
+  }
+
+  if (hasNutritionSession()) {
+    return;
+  }
+
+  const action = target.closest(nutritionActionSelector);
+  if (!action) {
+    return;
+  }
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  openNutritionLoginGate();
+}, true);
+
+document.addEventListener('focusin', (event) => {
+  if (hasNutritionSession()) {
+    return;
+  }
+
+  const target = event.target instanceof Element ? event.target : null;
+  const field = target?.closest(
+    '.meal-form-page input, .meal-form-page select, .meal-form-page textarea, ' +
+    '.goals-form input, .goals-form select, .goals-form textarea'
+  );
+
+  if (field) {
+    field.blur();
+    openNutritionLoginGate();
+  }
+}, true);
+
+document.addEventListener('submit', (event) => {
+  if (hasNutritionSession()) {
+    return;
+  }
+
+  const form = event.target instanceof HTMLFormElement ? event.target : null;
+  if (!form?.matches('.meal-form-page form, .goals-form')) {
+    return;
+  }
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  openNutritionLoginGate();
+}, true);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeNutritionLoginGate();
+  }
+});
+
 // =========================================
 // NUTRITION CAROUSEL — 3D
 // =========================================
@@ -517,6 +623,10 @@ async function loadMealsForDate(dateKey, { force = false, notify = true } = {}) 
 }
 
 document.addEventListener('nutrition:dateSelected', (event) => {
+  if (!hasNutritionSession()) {
+    return;
+  }
+
   const dateKey = event.detail && event.detail.date;
   if (dateKey) {
     nutritionBackendReady
@@ -711,6 +821,12 @@ async function initializeNutritionBackend() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (!hasNutritionSession()) {
+    selectedNutritionDate = getNutritionTodayKey();
+    document.getElementById('nutritionReadonlyNote').hidden = false;
+    return;
+  }
+
   nutritionBackendReady = initializeNutritionBackend().catch(reportNutritionApiError);
 });
 

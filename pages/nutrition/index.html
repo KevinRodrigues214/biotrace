@@ -334,6 +334,9 @@
             Organize your daily meals and keep track
             of your nutrition.
           </p>
+          <p class="nutrition-readonly-note" id="nutritionReadonlyNote" hidden>
+            Public preview: sign in to track meals or save changes.
+          </p>
 
         </div>
 
@@ -925,6 +928,17 @@
     </div>
 
   </section>
+
+  <div class="nutrition-login-gate" id="nutritionLoginGate" hidden>
+    <div class="nutrition-login-gate-backdrop" data-dismiss-nutrition-gate></div>
+    <section class="nutrition-login-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="nutritionLoginGateTitle" aria-describedby="nutritionLoginGateDescription">
+      <button class="nutrition-login-gate-close" type="button" data-dismiss-nutrition-gate aria-label="Close sign-in prompt">×</button>
+      <span class="nutrition-login-gate-eyebrow">ACCOUNT REQUIRED</span>
+      <h2 id="nutritionLoginGateTitle">Sign in to use Nutrition</h2>
+      <p id="nutritionLoginGateDescription">Meal tracking, daily goals, and personal nutrition history are available after you sign in or create an account.</p>
+      <a class="nutrition-login-gate-link" href="/pages/loginAndRegistration/">Sign in / Register</a>
+    </section>
+  </div>
 
 
 

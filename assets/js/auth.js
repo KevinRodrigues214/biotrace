@@ -22,6 +22,8 @@ function inicializarHeader() {
         currentPath === '/pages/homepage/' ||
         currentPath === '/pages/hologram' ||
         currentPath.startsWith('/pages/hologram/') ||
+        currentPath === '/pages/nutrition' ||
+        currentPath.startsWith('/pages/nutrition/') ||
         currentPath.startsWith(loginPath);
 
     if (!loggedUser) {
