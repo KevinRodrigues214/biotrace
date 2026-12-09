@@ -15,7 +15,8 @@ function getInitialsFromName(username) {
 function inicializarHeader() {
     const loggedUser = (sessionStorage.getItem('logged_user') || '').trim();
     const currentPath = window.location.pathname.toLowerCase();
-        const isPublicPage =
+    const loginPath = '/pages/loginandregistration/';
+    const isPublicPage =
         currentPath === '/' ||
         currentPath === '/pages/homepage' ||
         currentPath === '/pages/homepage/' ||

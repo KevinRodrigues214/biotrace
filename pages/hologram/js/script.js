@@ -1453,7 +1453,6 @@ loader.load(
 
     applySavedWorkoutStatuses();
     setupMuscleInteraction();
-  printMuscleConsole()
   },
 
 
