@@ -98,13 +98,14 @@ ul {
 
   padding: 24px 48px;
 
-  transition: transform 0.3s ease;
+  transition: transform 0.28s ease, opacity 0.28s ease;
 
 }
 
-.topbar.header-hidden {
+.topbar.header-scrolled {
 
-  transform: translateY(-110%);
+  transform: translateY(-14px);
+  opacity: 0.96;
 
 }
 

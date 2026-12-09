@@ -53,7 +53,7 @@ fetch('/assets/partials/header.html')
           );
 
           if (isOpen && topbar) {
-            topbar.classList.remove('header-hidden');
+            topbar.classList.remove('header-scrolled');
           }
 
         }
@@ -69,11 +69,11 @@ fetch('/assets/partials/header.html')
         const menuIsOpen = navList?.classList.contains('is-open');
 
         if (currentScrollY <= 80 || menuIsOpen) {
-          topbar.classList.remove('header-hidden');
+          topbar.classList.remove('header-scrolled');
         } else if (currentScrollY > lastScrollY) {
-          topbar.classList.add('header-hidden');
+          topbar.classList.add('header-scrolled');
         } else if (currentScrollY < lastScrollY) {
-          topbar.classList.remove('header-hidden');
+          topbar.classList.remove('header-scrolled');
         }
 
         lastScrollY = currentScrollY;
