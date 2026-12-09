@@ -15,10 +15,14 @@ function getInitialsFromName(username) {
 function inicializarHeader() {
     const loggedUser = (sessionStorage.getItem('logged_user') || '').trim();
     const currentPath = window.location.pathname.toLowerCase();
-    const loginPath = '/pages/loginandregistration/';
+        const isPublicPage =
+        currentPath === '/' ||
+        currentPath === '/pages/homepage' ||
+        currentPath === '/pages/homepage/' ||
+        currentPath.startsWith(loginPath);
 
     if (!loggedUser) {
-        if (!currentPath.startsWith(loginPath) && !currentPath.endsWith('/pages/loginandregistration')) {
+        if (!isPublicPage) {
             window.location.href = '/pages/loginAndRegistration/';
         }
         return;
