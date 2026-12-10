@@ -26,7 +26,7 @@
         Interactively track your progress and recovery.
       </p>
 
-      <button class="hero-cta" onclick="window.location.href='/pages/loginAndRegistration/'">Get Started</button>
+      <button class="hero-cta" onclick="window.location.href = sessionStorage.getItem('logged_user') ? '/pages/homepage/' : '/pages/loginAndRegistration/'">Get Started</button>
     </div>
   </section>
 

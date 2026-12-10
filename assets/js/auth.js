@@ -16,6 +16,9 @@ function inicializarHeader() {
     const loggedUser = (sessionStorage.getItem('logged_user') || '').trim();
     const currentPath = window.location.pathname.toLowerCase();
     const loginPath = '/pages/loginandregistration/';
+    const isLoginPage =
+        currentPath === loginPath.slice(0, -1) ||
+        currentPath.startsWith(loginPath);
     const isPublicPage =
         currentPath === '/' ||
         currentPath === '/pages/homepage' ||
@@ -26,7 +29,12 @@ function inicializarHeader() {
         currentPath.startsWith('/pages/nutrition/') ||
         currentPath === '/pages/workout' ||
         currentPath.startsWith('/pages/workout/') ||
-        currentPath.startsWith(loginPath);
+        isLoginPage;
+
+    if (loggedUser && isLoginPage) {
+        window.location.replace('/pages/homepage/');
+        return;
+    }
 
     if (!loggedUser) {
         if (!isPublicPage) {
