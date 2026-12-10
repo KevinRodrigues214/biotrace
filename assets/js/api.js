@@ -1,7 +1,9 @@
 (function () {
   const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const API_BASE_URL = window.BIOTRACE_API_URL
-    || (isLocal ? 'http://localhost:3001/api' : '');
+    || (isLocal
+      ? 'http://localhost:3000/api'
+      : 'https://biotrace-omega.vercel.app/api');
 
   async function request(path, { authenticated = false, ...options } = {}) {
     if (!API_BASE_URL) {
