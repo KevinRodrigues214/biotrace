@@ -27,6 +27,11 @@ const profileSchema = new mongoose.Schema({
         required: true,
         min: 50
     },
+    activityLevel: {
+        type: String,
+        enum: ['sedentary', 'light', 'moderate', 'high', 'very-high'],
+        default: 'sedentary'
+    },
     weight: {
         type: Number,
         required: true,

@@ -2117,13 +2117,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (scrollPosition >= section2Top - 50) {
             section2.classList.add('workout-open');
+            document.body.classList.add('workout-second-section');
         } else {
             section2.classList.remove('workout-open');
+            document.body.classList.remove('workout-second-section');
         }
     }
 
     updateWorkoutGateState();
-
+window.addEventListener('scroll', updateWorkoutGateState, { passive: true });
 
     function smoothScrollTo(target) {
 

@@ -2666,7 +2666,8 @@ body.nutrition-login-gate-open {
   transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out;
 }
 
-body.nutrition-form-open .topbar {
+body.nutrition-form-open .topbar,
+body.nutrition-second-section .topbar {
   transform: translateY(-110%);
   opacity: 0;
   pointer-events: none;

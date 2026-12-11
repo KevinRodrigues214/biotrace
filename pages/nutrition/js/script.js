@@ -1329,6 +1329,7 @@ function updateMealsCoverState() {
     mealsSection.classList.add(
       'meals-open'
     );
+    document.body.classList.add('nutrition-second-section');
 
   }
 
@@ -1342,6 +1343,7 @@ function updateMealsCoverState() {
     mealsSection.classList.remove(
       'meals-open'
     );
+    document.body.classList.remove('nutrition-second-section');
 
   }
 
@@ -1353,7 +1355,7 @@ function updateMealsCoverState() {
 // =========================================
 
 updateMealsCoverState();
-
+window.addEventListener('scroll', updateMealsCoverState, { passive: true });
 // =========================================
 // SECTION 2 — ANIMAÇÃO DOS ELEMENTOS
 // =========================================

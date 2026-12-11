@@ -2408,7 +2408,8 @@ body.workout-login-gate-open {
   transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out;
 }
 
-body.workout-form-open .topbar {
+body.workout-form-open .topbar,
+body.workout-second-section .topbar {
   transform: translateY(-110%);
   opacity: 0;
   pointer-events: none;

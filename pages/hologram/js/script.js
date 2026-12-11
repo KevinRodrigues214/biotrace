@@ -234,6 +234,10 @@ function calculateDailyTargets() {
     return null;
   }
 
+  if (age < 18) {
+    return null;
+  }
+
   const gender = profile?.gender;
   const genderConstant = gender === 'male'
     ? 5
@@ -241,9 +245,23 @@ function calculateDailyTargets() {
       ? -161
       : -78;
   const basalMetabolicRate = (10 * weight) + (6.25 * height) - (5 * age) + genderConstant;
-  const sedentaryMaintenance = basalMetabolicRate * 1.2;
+  const activityMultipliers = {
+    sedentary: 1.2,
+    light: 1.375,
+    moderate: 1.55,
+    high: 1.725,
+    'very-high': 1.9
+  };
+
+  const activityMultiplier = activityMultipliers[profile?.activityLevel];
+  if (!activityMultiplier) {
+    return null;
+  }
+
+  const maintenanceCalories = basalMetabolicRate * activityMultiplier;
+
   const goalMultiplier = goal === 'loss' ? 0.8 : goal === 'gain' ? 1.1 : 1;
-  const calories = Math.max(1200, Math.round(sedentaryMaintenance * goalMultiplier));
+  const calories = Math.max(1200, Math.round(maintenanceCalories * goalMultiplier));
   const proteinPerKg = goal === 'loss' || goal === 'gain' ? 2 : 1.6;
   const protein = Math.round(weight * proteinPerKg);
   const fat = Math.round((calories * 0.25) / 9);
@@ -278,7 +296,10 @@ function updateGoalMetrics() {
     fatValue.textContent = '-- g';
     if (title) title.textContent = 'Daily Target';
     if (status) status.textContent = 'SETUP';
-    if (message && hologramWorkoutDataStatus === 'demo') {
+    const profileAge = Number(hologramProfile?.age);
+    if (message && profileAge >= 14 && profileAge < 18) {
+      message.textContent = 'Nutrition needs can change during growth. Please talk with a parent or guardian and a nutritionist for guidance tailored to you.';
+    } else if (message && hologramWorkoutDataStatus === 'demo') {
       message.textContent = 'Personal nutrition and workout data are not included in this public preview.';
     } else if (message && hologramWorkoutDataStatus !== 'error') {
       message.textContent = 'Complete your Profile and choose a goal in Nutrition.';

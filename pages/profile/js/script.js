@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setInputValue('profileGender', profile.gender);
       setInputValue('profileHeight', profile.height);
       setInputValue('profileWeight', profile.weight);
+      setInputValue('profileActivityLevel', profile.activityLevel || 'sedentary');
     } catch (error) {
       if (error.status === 404) {
         const savedProfile = window.UserStorage.readUserData('profile_data', {});
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setInputValue('profileGender', savedProfile.profileGender);
         setInputValue('profileHeight', savedProfile.profileHeight);
         setInputValue('profileWeight', savedProfile.profileWeight);
+        setInputValue('profileActivityLevel', savedProfile.profileActivityLevel || 'sedentary');
         return;
       }
 
@@ -69,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const gender = document.getElementById('profileGender').value;
       const height = Number(document.getElementById('profileHeight').value);
       const weight = Number(document.getElementById('profileWeight').value);
-
-      if (!name || !Number.isFinite(age) || !gender ||
+      const activityLevel = document.getElementById('profileActivityLevel').value;
+      if (!name || !Number.isFinite(age) || !gender || !activityLevel ||
           !Number.isFinite(height) || !Number.isFinite(weight)) {
         setStatus('Please complete all profile fields with valid values.', true);
         return;
@@ -81,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const response = await window.BioTraceApi.request('/profile', {
           method: profileExists ? 'PUT' : 'POST',
           authenticated: true,
-          body: { name, age, gender, height, weight }
+          body: { name, age, gender, height, weight, activityLevel }
         });
         const profile = response.profile;
         const updatedName = profile.user?.name || name;
@@ -91,7 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
           profileAge: profile.age,
           profileGender: profile.gender,
           profileHeight: profile.height,
-          profileWeight: profile.weight
+          profileWeight: profile.weight,
+          profileActivityLevel: profile.activityLevel
         });
 
         profileExists = true;

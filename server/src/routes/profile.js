@@ -7,7 +7,7 @@ const requireAuth = require('../middleware/requireAuth');
 const router = express.Router();
 
 function parseProfile(body) {
-    const { name, age, gender, height, weight } = body || {};
+    const { name, age, gender, height, weight, activityLevel = 'sedentary' } = body || {};
     if (typeof name !== 'string' || !name.trim()) {
         return { error: 'Name is required.' };
     }
@@ -25,6 +25,9 @@ function parseProfile(body) {
     if (!['male', 'female', 'other', 'prefer-not-to-say'].includes(gender)) {
         return { error: 'Invalid gender value.' };
     }
+    if (!['sedentary', 'light', 'moderate', 'high', 'very-high'].includes(activityLevel)) {
+    return { error: 'Invalid activity level.' };
+    }
     if (values.age < 14) {
         return { error: 'Age must be at least 14.' };
     }
@@ -40,7 +43,8 @@ function parseProfile(body) {
             age: values.age,
             gender,
             height: values.height,
-            weight: values.weight
+            weight: values.weight,
+            activityLevel,
         },
         name: name.trim()
     };
