@@ -1513,6 +1513,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
             workoutStage.classList.add('form-open');
+            document.body.classList.add('workout-form-open');
 
         });
 
@@ -1717,6 +1718,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 setTimeout(() => {
                     workoutStage.classList.add('form-open');
+                    document.body.classList.add('workout-form-open');
                 }, 1100);
 
                 return;
@@ -1827,6 +1829,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeForm() {
 
         workoutStage.classList.remove('form-open');
+        document.body.classList.remove('workout-form-open');
 
         if (exerciseCategorySelect) {
             exerciseCategorySelect.disabled = false;

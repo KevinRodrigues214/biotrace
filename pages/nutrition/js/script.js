@@ -2129,6 +2129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     lockPageScroll();
     stage.classList.add('form-open');
+    document.body.classList.add('nutrition-form-open');
   }
 
   function attachMealCard(card) {
@@ -2470,6 +2471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   stage.classList.remove(
     'form-open'
   );
+  document.body.classList.remove('nutrition-form-open');
 
   unlockPageScroll();
 

@@ -2403,3 +2403,13 @@ body.workout-login-gate-open {
 
     .calendar-month-title { font-size: 13px; }
 }
+
+.topbar {
+  transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out;
+}
+
+body.workout-form-open .topbar {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+}

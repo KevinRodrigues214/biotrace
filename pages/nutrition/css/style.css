@@ -1753,7 +1753,7 @@
 
   position: absolute;
 
-  z-index: 3;
+  z-index: 20;
 margin-top: 40px;
   inset: 0;
 
@@ -2660,4 +2660,14 @@ body.nutrition-login-gate-open {
   .nutrition-login-gate-dialog {
     padding: 26px 22px;
   }
+}
+
+.topbar {
+  transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out;
+}
+
+body.nutrition-form-open .topbar {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
 }
