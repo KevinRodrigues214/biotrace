@@ -1310,6 +1310,15 @@ function updateMealsCoverState() {
     return;
   }
 
+  const mealFormStage =
+    mealsSection.querySelector('.meals-stage');
+
+  if (
+    mealFormStage &&
+    mealFormStage.classList.contains('form-open')
+  ) {
+    return;
+  }
 
   const scrollPosition =
     window.scrollY;

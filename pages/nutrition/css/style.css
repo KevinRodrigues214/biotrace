@@ -1754,12 +1754,11 @@
   position: absolute;
 
   z-index: 20;
-margin-top: 40px;
-  inset: 0;
+  inset: 10%;
 
-  width: 100%;
+  width: auto;
 
-  min-height: 650px;
+  min-height: 0;
 
   padding: 55px 70px;
 
@@ -1789,7 +1788,7 @@ margin-top: 40px;
   pointer-events: none;
 
   transform:
-    translateY(100%);
+    translateY(30px);
 
   transition:
 
