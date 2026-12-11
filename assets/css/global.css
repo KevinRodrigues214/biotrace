@@ -480,125 +480,55 @@ html.page-backward body {
 ========================================= */
 
 @media (max-width: 768px) {
+  .topbar {
+    gap: 16px;
+    padding: 14px 20px;
+  }
 
   .nav-toggle {
-
     display: flex;
-
+    flex: 0 0 auto;
   }
-
 
   .nav-list {
-
     display: none;
-
     position: absolute;
-
     top: 100%;
-
     left: 0;
-
-    width: 100%;
-
+    right: 0;
+    width: auto;
     flex-direction: column;
-
     gap: 0;
-
-    background:
-      var(--color-bg);
-
-    border-top:
-      1px solid var(--color-border);
-
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.3);
+    z-index: 11;
   }
-
 
   .nav-list.is-open {
-
     display: flex;
-
   }
-
 
   .nav-list li {
-
-    padding: 16px 48px;
-
-    border-bottom:
-      1px solid var(--color-border);
-
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--color-border);
   }
-
-
-  .topbar {
-
-    padding:
-      20px 24px;
-
-  }
-
 }
 
-/* =========================================
-   RESPONSIVO
-========================================= */
-
-@media (max-width: 768px) {
-
-  .nav-toggle {
-
-    display: flex;
-
-  }
-
-
-  .nav-list {
-
-    display: none;
-
-    position: absolute;
-
-    top: 100%;
-
-    left: 0;
-
-    width: 100%;
-
-    flex-direction: column;
-
-    gap: 0;
-
-    background:
-      var(--color-bg);
-
-    border-top:
-      1px solid var(--color-border);
-
-  }
-
-
-  .nav-list.is-open {
-
-    display: flex;
-
-  }
-
-
-  .nav-list li {
-
-    padding: 16px 48px;
-
-    border-bottom:
-      1px solid var(--color-border);
-
-  }
-
-
+@media (max-width: 480px) {
   .topbar {
-
-    padding:
-      20px 24px;
-
+    padding: 12px 16px;
   }
 
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .profile {
+    gap: 0;
+  }
+
+  .profile-info {
+    display: none;
+  }
 }
